@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Protocol
 from sgl_interp.utils import Registry, init_logger
 
 from .base import BaseAttnBackend, BaseAttnMetadata, HybridBackend
+from .layer import AttentionLayer
 
 if TYPE_CHECKING:
     from sgl_interp.models import ModelConfig
@@ -69,6 +70,7 @@ def create_attention_backend(
 
 
 __all__ = [
+    "AttentionLayer",
     "BaseAttnMetadata",
     "BaseAttnBackend",
     "create_attention_backend",

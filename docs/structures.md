@@ -36,7 +36,8 @@ The source code is located in `python/sgl_interp`. Here is a breakdown of the mo
 - `sgl_interp.distributed`: Provides the interface to all-reduce and all-gather in tensor parallelism, and dataclass `DistributedInfo` which holds the TP information for a TP worker.
 - `sgl_interp.layers`: Implements basic building blocks for building LLMs with TP support, including linear, layernorm, embedding, RoPE, etc. They share common base classes defined in `sgl_interp.layers.base`.
 - `sgl_interp.models`: Implements LLM models, including Llama and Qwen3. Also defines utilities for loading weights from huggingface and sharding weights.
-- `sgl_interp.attention`: Provides interface of attention Backends and implements backends of `flashattention` and `flashinfer`. They are called by `AttentionLayer` and use metadata stored in `Context`.
+- `sgl_interp.layers.attention`: Contains `AttentionLayer` and the FlashInfer, FlashAttention, TensorRT-LLM and hybrid attention backends. They use metadata stored in `Context`.
+- `sgl_interp.layers.moe`: Contains `MoELayer`, the MoE backend interface and its fused implementation.
 - `sgl_interp.kvcache`: Provides interface of KVCache pool and KVCache manager, and implements `MHAKVCache`, `NaiveCacheManager` and `RadixCacheManager`.
 - `sgl_interp.utils`: Provides a collection of utilities, including logger setup and wrappers around zmq.
 - `sgl_interp.engine`: Implements `Engine` class, which is a TP worker on a single process. It manages the model, context, KVCache, attention backend and cuda graph replaying.
@@ -46,4 +47,4 @@ The source code is located in `python/sgl_interp`. Here is a breakdown of the mo
 - `sgl_interp.tokenizer`: Implements `tokenize_worker` function which handles tokenization and detokenization requests.
 - `sgl_interp.llm`: Provides class `LLM` as a python interface to interact with the Mini-SGLang system easily.
 - `sgl_interp.kernel`: Implements custom CUDA kernels, supported by `tvm-ffi` for python binding and jit interface.
-- `sgl_interp.benchmark`: Benchmark utilities.
+- `sgl_interp.telemetry`: Generation timing and memory collection (`generation.py`), shared experiment measurements (`metrics.py`), server request measurement helpers (`client.py`) and GPU function timing (`perf.py`). The online benchmark drivers remain in `benchmark/online/`.

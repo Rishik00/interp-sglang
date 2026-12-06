@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING, List, Literal
 import torch
 
 if TYPE_CHECKING:
-    from sgl_interp.attention import BaseAttnBackend, BaseAttnMetadata
     from sgl_interp.capture import ActivationCaptureManager
     from sgl_interp.kvcache import BaseCacheHandle, BaseKVCachePool
-    from sgl_interp.moe import BaseMoeBackend
+    from sgl_interp.layers.attention import BaseAttnBackend, BaseAttnMetadata
+    from sgl_interp.layers.moe import BaseMoeBackend
 
 
 @dataclass

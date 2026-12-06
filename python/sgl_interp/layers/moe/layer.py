@@ -3,7 +3,7 @@ from sgl_interp.core import get_global_ctx
 from sgl_interp.distributed import DistributedCommunicator, get_tp_info
 from sgl_interp.utils import div_even
 
-from .base import BaseOP
+from ..base import BaseOP
 
 
 class MoELayer(BaseOP):

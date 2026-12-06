@@ -6,7 +6,7 @@ import random
 from pathlib import Path
 
 from openai import AsyncOpenAI as OpenAI
-from sgl_interp.benchmark.client import (
+from sgl_interp.telemetry.client import (
     benchmark_trace,
     get_model_name,
     process_benchmark_results,

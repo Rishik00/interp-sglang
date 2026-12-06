@@ -2,7 +2,7 @@ import functools
 from typing import Dict, Tuple
 
 import torch
-from sgl_interp.moe import BaseMoeBackend
+from sgl_interp.layers.moe import BaseMoeBackend
 from sgl_interp.utils import div_ceil
 
 

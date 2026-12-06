@@ -11,7 +11,7 @@ from sgl_interp.utils import init_logger
 from tqdm import tqdm
 
 if TYPE_CHECKING:
-    from sgl_interp.attention import BaseAttnBackend
+    from sgl_interp.layers.attention import BaseAttnBackend
     from sgl_interp.models import BaseLLMModel
 
 logger = init_logger(__name__)

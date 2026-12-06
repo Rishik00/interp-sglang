@@ -102,3 +102,43 @@ connection can never be recorded as a completed run.
 ### Other reports
 
 - [Prefill and decode summary, all four models](docs/experiment-reports/prefill-decode-summary.md)
+
+## Layer organization and telemetry
+
+Attention layers and their execution backends live in `sgl_interp.layers.attention`.
+MoE layers and their execution backend live in `sgl_interp.layers.moe`.
+Imports such as `from sgl_interp.layers import AttentionLayer, MoELayer` still work.
+Update direct imports from `sgl_interp.attention` or `sgl_interp.moe` to those new paths.
+All existing attention backends, hybrid selection and the fused MoE backend remain available.
+
+Timing and metric helpers are grouped under `sgl_interp.telemetry`:
+
+- `from sgl_interp.telemetry import Telemetry` keeps the engine generation API.
+- `sgl_interp.telemetry.metrics` contains shared experiment timing, memory snapshots,
+  summary statistics and activation comparisons. Root `utils.py` re-exports its existing
+  metric names so current Modal entry points keep working.
+- `sgl_interp.telemetry.client` replaces `sgl_interp.benchmark.client` for streaming
+  server requests and workload traces.
+- `sgl_interp.telemetry.perf` replaces `sgl_interp.benchmark.perf` for CUDA function timing.
+
+The online drivers remain available, with the same commands, from a Linux GPU environment
+with this package installed and a model server running on port 1919:
+
+```bash
+python benchmark/online/bench_simple.py
+python benchmark/online/bench_qwen.py
+```
+
+These drivers download their tokenizer, and the Qwen driver also downloads its workload
+trace; run them on the remote machine, not the laptop. They retain their existing
+stream-chunk measurements: timestamps start after the streaming API call returns and
+chunks are counted as tokens. These are distinct from engine telemetry, which measures
+from `LLM.generate()` entry and uses actual generated-token messages.
+This reordering does not change either measurement's definitions.
+
+Run the CPU-only metric regression tests from a checkout in PowerShell:
+
+```powershell
+$env:PYTHONPATH = "$PWD/python"
+python -m pytest tests/misc/test_benchmark_utils.py -o addopts='' -q
+```
