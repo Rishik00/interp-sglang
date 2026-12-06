@@ -5,6 +5,7 @@ from typing import Protocol
 from sgl_interp.utils import Registry, init_logger
 
 from .base import BaseMoeBackend
+from .layer import MoELayer
 
 logger = init_logger(__name__)
 
@@ -22,12 +23,12 @@ def create_fused_moe_backend():
 
     return FusedMoe()
 
-
 def create_moe_backend(backend: str) -> BaseMoeBackend:
     return SUPPORTED_MOE_BACKENDS[backend]()
 
 
 __all__ = [
+    "MoELayer",
     "BaseMoeBackend",
     "create_moe_backend",
     "SUPPORTED_MOE_BACKENDS",

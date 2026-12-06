@@ -4,14 +4,14 @@ from datetime import timedelta
 from typing import Any, Dict, NamedTuple, Tuple
 
 import torch
-from sgl_interp.attention import create_attention_backend
 from sgl_interp.capture import ActivationCaptureManager
 from sgl_interp.core import Batch, Context, Req, clear_global_ctx, set_global_ctx
 from sgl_interp.distributed import destroy_distributed, enable_pynccl_distributed, set_tp_info
 from sgl_interp.kvcache import create_kvcache_pool
 from sgl_interp.layers import set_rope_device
+from sgl_interp.layers.attention import create_attention_backend
+from sgl_interp.layers.moe import create_moe_backend
 from sgl_interp.models import create_model, load_weight
-from sgl_interp.moe import create_moe_backend
 from sgl_interp.telemetry import Telemetry
 from sgl_interp.utils import (
     div_even,

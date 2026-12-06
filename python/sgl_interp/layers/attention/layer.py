@@ -7,8 +7,8 @@ from sgl_interp.core import get_global_ctx
 from sgl_interp.distributed import get_tp_info
 from sgl_interp.utils import div_even
 
-from .base import StateLessOP
-from .rotary import get_rope
+from ..base import StateLessOP
+from ..rotary import get_rope
 
 if TYPE_CHECKING:
     from sgl_interp.layers import RMSNorm

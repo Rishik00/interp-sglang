@@ -61,9 +61,9 @@ def parse_args(args: List[str], run_shell: bool = False) -> Tuple[ServerArgs, bo
     Returns:
         EngineConfig instance with parsed arguments
     """
-    from sgl_interp.attention import validate_attn_backend
     from sgl_interp.kvcache import SUPPORTED_CACHE_MANAGER
-    from sgl_interp.moe import SUPPORTED_MOE_BACKENDS
+    from sgl_interp.layers.attention import validate_attn_backend
+    from sgl_interp.layers.moe import SUPPORTED_MOE_BACKENDS
 
     parser = argparse.ArgumentParser(description="SGLang Interp Server Arguments")
 

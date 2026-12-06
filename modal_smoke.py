@@ -108,7 +108,7 @@ class _MiniSGLangCallTracer:
         "sgl_interp.engine",
         "sgl_interp.models",
         "sgl_interp.layers",
-        "sgl_interp.attention",
+        "sgl_interp.layers.attention",
         "sgl_interp.kvcache",
     )
 

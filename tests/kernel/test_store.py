@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import torch
-from sgl_interp.benchmark.perf import compare_memory_kernel_perf
 from sgl_interp.kernel import store_cache
+from sgl_interp.telemetry.perf import compare_memory_kernel_perf
 from sgl_interp.utils import call_if_main
 
 

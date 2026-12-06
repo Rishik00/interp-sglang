@@ -4,7 +4,7 @@ import sys
 from typing import List
 
 from openai import AsyncOpenAI as OpenAI
-from sgl_interp.benchmark.client import (
+from sgl_interp.telemetry.client import (
     benchmark_one,
     benchmark_one_batch,
     generate_prompt,

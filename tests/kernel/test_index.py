@@ -4,8 +4,8 @@ from typing import Tuple
 
 import torch
 import torch.nn.functional as F
-from sgl_interp.benchmark.perf import compare_memory_kernel_perf
 from sgl_interp.kernel import indexing
+from sgl_interp.telemetry.perf import compare_memory_kernel_perf
 from sgl_interp.utils import call_if_main, init_logger
 
 logger = init_logger(__name__)
